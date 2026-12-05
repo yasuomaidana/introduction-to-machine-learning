@@ -1,13 +1,30 @@
 [project]
 name = "rag"
 version = "0.1.0"
-description = "Add your description here"
+description = "RAG remote and local"
 readme = "README.md"
 authors = [
     { name = "yasuomaidana", email = "yasuomaidana@gmail.com" }
 ]
-requires-python = ">=3.15"
-dependencies = []
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "chromadb",
+    "huggingface-hub",
+    "ibm-watsonx-ai",
+    "ipykernel",
+    "langchain",
+    "langchain-chroma",
+    "langchain-core",
+    "langchain-huggingface",
+    "langchain-ibm",
+    "langchain-ollama",
+    "langchain-text-splitters",
+    "numpy",
+    "pandas",
+    "pypdf",
+    "sentence-transformers",
+    "transformers",
+]
 
 [project.scripts]
 rag = "rag:main"
