@@ -9,17 +9,22 @@ authors = [
 requires-python = ">=3.12,<3.15"
 dependencies = [
     "chromadb",
+    "gradio",
+    "httpx>=0.28.1",
     "huggingface-hub",
     "ibm-watsonx-ai",
     "ipykernel",
     "langchain",
     "langchain-chroma",
+    "langchain-classic>=1.1.0",
+    "langchain-community>=0.4.2",
     "langchain-core",
     "langchain-huggingface",
     "langchain-ibm",
     "langchain-ollama",
     "langchain-text-splitters",
     "numpy",
+    "ollama>=0.6.5",
     "pandas",
     "pypdf",
     "sentence-transformers",
@@ -28,6 +33,7 @@ dependencies = [
 
 [project.scripts]
 rag = "rag:main"
+qa_bot = "qa_bot:main"
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]

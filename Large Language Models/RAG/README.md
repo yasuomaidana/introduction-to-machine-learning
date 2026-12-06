@@ -34,6 +34,19 @@ ollama pull llama3.2
 
 The notebook connects to Ollama on the local machine and requires no API key, project ID, or hosted inference account. To use another model, pull it with Ollama and update the notebook's `model_id` value.
 
+## Run the PDF RAG app
+
+Start the local Ollama service and pull the app's default chat model:
+
+```bash
+ollama pull qwen3:4b
+uv run rag
+```
+
+Open `http://127.0.0.1:7860`, upload a PDF, and wait for its local embeddings and retriever to finish building. The app keeps the indexed retriever in your browser session, releases its temporary Chroma collection when replaced or when the session is discarded, and rejects questions for a PDF that has not finished indexing. Enter questions and edit the prompt template as needed; custom prompts must include both `{context}` and `{input}`. The default embedding model is `sentence-transformers/all-MiniLM-L6-v2` and is downloaded/cached locally on first use.
+
+The interface binds to `127.0.0.1` and does not create a public Gradio share link. Document content is embedded locally and sent only to the local Ollama service for answer generation. Keep the local machine and browser session private because answers can contain document content.
+
 ## Run the notebook
 
 Run the notebook cells from top to bottom. On the first run, `sentence-transformers/all-MiniLM-L6-v2` is downloaded from Hugging Face and cached locally; embeddings are then computed on the CPU. Chroma uses an in-memory local collection for the current notebook session.
